@@ -1,12 +1,18 @@
 FROM python:3.14-slim
 
-RUN pip install --no-cache-dir uv==0.11.16
+ENV PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_RETRIES=10 \
+    PIP_DEFAULT_TIMEOUT=60
+
+RUN pip install uv==0.11.16
 
 WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy
+    UV_LINK_MODE=copy \
+    UV_HTTP_TIMEOUT=60
 
 COPY pyproject.toml uv.lock ./
 COPY src ./src
