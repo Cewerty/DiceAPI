@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.ty_cache/
+.schemathesis/
+.hypothesis/
+.env
+.coverage
+htmlcov/
+dist/
+*.egg-info/

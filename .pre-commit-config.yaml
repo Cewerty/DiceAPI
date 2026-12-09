@@ -1,0 +1,26 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.8.3
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+  - repo: local
+    hooks:
+      - id: coverage
+        name: coverage >= 80%
+        entry: just cov
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+      - id: gate
+        name: just gate
+        entry: just gate
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

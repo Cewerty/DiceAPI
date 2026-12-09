@@ -1,0 +1,112 @@
+[project]
+name = "dice-api"
+version = "0.1.0"
+description = "REST API over the dicing library"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.14",
+    "argon2-cffi>=23.1",
+    "asyncpg>=0.30",
+    "joserfc>=1.8",
+    "cashews>=7.3",
+    "dicing>=0.5.0,<0.6",
+    "dishka>=1.10.1",
+    "email-validator>=2.2",
+    "fastapi>=0.115",
+    "lark>=1.3.1",
+    "pydantic-settings>=2.6",
+    "redis>=5.0",
+    "sqlalchemy[asyncio]>=2.0",
+    "structlog>=24.4",
+    "uvicorn[standard]>=0.32",
+]
+
+[dependency-groups]
+dev = [
+    "commitizen>=4.8",
+    "httpx>=0.28",
+    "hypothesis>=6.100",
+    "polyfactory>=2.18",
+    "pre-commit>=4.3",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.12",
+    "schemathesis>=3.38",
+    "testcontainers[postgres]>=4.9",
+    "ty>=1.3,<2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dice_api"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+fixable = ["ALL"]
+ignore = [
+    "ANN401",
+    "BLE001",
+    "COM812",
+    "CPY001",
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D106",
+    "D107",
+    "D203",
+    "D212",
+    "EM101",
+    "EM102",
+    "ISC001",
+    "PLR0913",
+    "PLR0917",
+    "PLR2004",
+    "TC",
+    "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/**" = ["ANN", "D", "INP001", "TC"]
+"tests/**" = ["ANN", "ARG", "D", "INP001", "PLR2004", "S101", "S105", "S106", "TC"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ty.rules]
+possibly-unresolved-reference = "error"
+unsound-assignment = "error"
+unsound-return = "error"
+unsound-yield = "error"
+missing-type-argument = "error"
+disjoint-cast = "error"
+unused-awaitable = "error"
+truthiness-test-of-none-union = "warn"
+truthiness-test-of-callable = "error"
+truthiness-test-of-iterable = "error"
+possibly-missing-attribute = "error"
+missing-override-decorator = "warn"
+blanket-ignore-comment = "warn"
+unused-ignore-comment = "warn"
+deprecated = "warn"
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires Postgres/Redis via Docker or TEST_*_URL"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
