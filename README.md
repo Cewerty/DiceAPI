@@ -43,6 +43,12 @@ just migrate   # alembic upgrade head
 just dev
 ```
 
+Если `uv` не находит стабильную 3.14, используйте системный интерпретатор:
+
+```bash
+uv sync --python /usr/bin/python3.14
+```
+
 `just gate` — ruff format/check, `ty`, unit-тесты. `just cov` — полный прогон с порогом покрытия 80%
 (вызывается pre-commit-хуком; нужен Docker или `TEST_DATABASE_URL`/`TEST_REDIS_URL`). `just gate-full` дополнительно запускает integration
 (Postgres + Redis поднимаются через testcontainers; `TEST_DATABASE_URL`/`TEST_REDIS_URL` — только fallback без Docker)
