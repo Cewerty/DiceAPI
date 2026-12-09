@@ -1,6 +1,6 @@
 FROM python:3.14-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.11.16 /uv /uvx /bin/
+RUN pip install --no-cache-dir uv==0.11.16
 
 WORKDIR /app
 
