@@ -69,3 +69,8 @@ jobs:
             sleep 1
           done
       - run: just schemathesis
+      # The background `uv run uvicorn` keeps uv's cache lock, which makes the
+      # setup-uv post-job `uv cache prune` time out. Stop it before cleanup runs.
+      - name: Stop app
+        if: always()
+        run: pkill -f "[u]vicorn dice_api.main:app" || true
